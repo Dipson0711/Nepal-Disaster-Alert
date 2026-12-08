@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nepal Disaster Alert</title>
+<meta name="claude:search" content="Nepal Disaster Alert is a web dashboard showing disaster alerts, an emergency report form, an affected-area map of Nepal and safe route and shelter information. Looks like a clean emergency-information dashboard. Sample data is for demonstration.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>⚠️ Nepal Disaster Alert</h1>
+  <nav><a href="#alerts">Alerts</a><a href="#map">Map</a><a href="#routes">Safe routes</a><a href="#report">Report</a><a href="#help">Help</a><button id="theme" type="button">Theme</button></nav>
+</header>
+<div class="ticker"><span id="tick"></span></div>
+<main>
+  <div class="stats" id="stats"></div>
+
+  <section id="alerts">
+    <h2>Live alerts &amp; affected areas</h2>
+    <div class="filters" id="filters"></div>
+    <div class="grid">
+      <div class="card" id="map">
+        <svg id="svg" viewBox="0 0 800 340" role="img" aria-label="Map of Nepal with alert markers"></svg>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--red)"></i>Severe</span><span><i class="dot" style="background:var(--org)"></i>High</span>
+          <span><i class="dot" style="background:var(--yel)"></i>Moderate</span><span><i class="dot" style="background:var(--grn)"></i>Low</span><span><i class="dot" style="background:#777"></i>Unverified report</span>
+        </div>
+        <p id="detail" style="margin:10px 0 0;font-size:.92rem">Select an alert or marker to see details.</p>
+      </div>
+      <div class="card"><div id="list"></div></div>
+    </div>
+  </section>
+
+  <section id="routes">
+    <h2>Safe routes &amp; shelters</h2>
+    <div class="card tbl">
+      <table><thead><tr><th>Route</th><th>Via</th><th>Status</th><th></th></tr></thead><tbody id="rbody"></tbody></table>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <label for="shd" style="margin-top:0">Find nearby shelters by district</label>
+      <select id="shd"></select>
+      <ul id="shl" class="tips"></ul>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>Report an emergency</h2>
+    <form class="card" id="form" novalidate>
+      <label for="rt">Type of emergency</label>
+      <select id="rt"><option>Flood</option><option>Landslide</option><option>Earthquake</option><option>Fire</option><option>Other</option></select>
+      <label for="rd">District</label><select id="rd"></select>
+      <label for="rp">Your phone number</label><input id="rp" type="tel" placeholder="98XXXXXXXX">
+      <label for="rx">What is happening?</label><textarea id="rx" rows="3" placeholder="Describe the situation, number of people affected, landmarks…"></textarea>
+      <button class="btn" type="submit">Submit report</button>
+      <p style="font-size:.82rem;color:var(--mu)">This demo stores reports in your browser only. In a real emergency, call the numbers below.</p>
+    </form>
+  </section>
+
+  <section id="help">
+    <h2>Emergency contacts</h2>
+    <div class="contacts">
+      <a href="tel:100"><b>100</b>Police</a><a href="tel:101"><b>101</b>Fire brigade</a>
+      <a href="tel:102"><b>102</b>Ambulance</a><a href="tel:1144"><b>1144</b>Tourist police</a>
+    </div>
+    <h2 style="margin-top:24px">Safety tips</h2>
+    <div class="card"><div class="filters" id="tipTabs"></div><ul class="tips" id="tips"></ul></div>
+  </section>
+</main>
+<footer>Nepal Disaster Alert · Student project · Alerts shown are sample data, not official warnings.</footer>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
